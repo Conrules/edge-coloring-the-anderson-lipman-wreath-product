@@ -1,0 +1,7 @@
+nontrivial cuts up to complement 502371
+all labelled simple graphs through order 5 {'labelled_graphs': 1099, 'partitions_tested': 54253, 'equitable_pairs': 3857, 'components': 16911, 'reserve_components': 174, 'instances': 11571, 'odd_sets': 86202}
+order 14 edges 63 D 9 h [2] {'original': 38, 'paired': 4, 'diagonal': 7, 'reserved': 14} {'odd_sets': 57, 'components': 1, 'reserve_components': 1, 'search_nodes': 264}
+order 24 edges 83 D 9 h [2, 0] {'original': 57, 'paired': 4, 'diagonal': 8, 'reserved': 14} {'odd_sets': 57, 'components': 2, 'reserve_components': 1, 'search_nodes': 265}
+order 25 edges 71 D 9 h [0] {'original': 20, 'paired': 36, 'diagonal': 15} {'odd_sets': 11, 'components': 1, 'reserve_components': 0, 'search_nodes': 17}
+order 12 edges 66 D 11 h [2] {'original': 12, 'paired': 24, 'diagonal': 18, 'reserved': 12} {'odd_sets': 1, 'components': 1, 'reserve_components': 1, 'search_nodes': 10}
+order 14 edges 63 D 9 h [2] {'original': 14, 'paired': 28, 'diagonal': 7, 'reserved': 14} {'odd_sets': 57, 'components': 1, 'reserve_components': 1, 'search_nodes': 2502}

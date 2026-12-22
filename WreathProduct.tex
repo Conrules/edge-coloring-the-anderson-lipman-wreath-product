@@ -1,0 +1,273 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl,tabularx,multirow}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+\definecolor{peach}{RGB}{251,235,225}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\sn}[1]{\textbf{#1}}
+\newcommand{\figline}{\par\smallskip}
+\setlist{leftmargin=2em,itemsep=3pt,parsep=1pt,topsep=4pt}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ie}{\textit{i.e.}\ }
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\Ham}{\operatorname{dist}_{\rm H}}
+\newcommand{\dd}{\mathop{\rm d}\nolimits}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\edge}{\operatorname{e}}
+\newcommand{\bin}{\{0,1\}}
+
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\boldsymbol 1}
+\newcommand{\ord}[1]{\lvert V(#1)\rvert}
+\newcommand{\size}[1]{\lvert E(#1)\rvert}
+\newcommand{\JT}[2]{\bibitem{JT} T.~R. Jensen and B. Toft, \emph{Graph Coloring Problems}, Wiley, 1995, \Doi{10.1002/9781118032497.ch#1}{Chapter~#1}, #2.}
+\tikzset{vtx/.style={circle,fill=navy,inner sep=2.05pt},hot/.style={circle,fill=ember,inner sep=2.25pt},cold/.style={circle,fill=teal,inner sep=2.25pt},edge/.style={line width=.85pt,draw=navy},col/.style={line width=1.05pt,draw=teal},imp/.style={line width=1.05pt,draw=ember},lab/.style={font=\small\sffamily,text=navy},group/.style={rounded corners=2.4pt,draw=teal,fill=water,inner sep=4pt},txt/.style={font=\small\sffamily\bfseries,text=teal}}
+
+\begin{document}
+
+\paperheading{Edge Coloring the Anderson--Lipman Wreath Product}{Edge Coloring the Anderson--Lipman Wreath Product}
+
+\paperabstract{Anderson and Lipman asked whether the wreath product $G\rho H$ is of class one whenever $G$ is of class one. We answer this question affirmatively when $G$ has an edge. In fact, we prove the same result when the orbits of the automorphism group of $H$ are replaced by the parts of any equitable partition of $V(H)$. Our proof combines the Goldberg--Seymour theorem with a decomposition into matchings between copies of the same part.}{edge coloring, equitable partition, wreath product, odd-set density}
+
+\section{Introduction}
+All graphs considered in this paper are finite and simple unless otherwise specified. We assume that both factors of a product have at least one vertex. A proper edge coloring assigns distinct colors to edges with a common end. Write $\chi'(G)$ for the minimum number of colors and say that $G$ is of \emph{class one} when $\chi'(G)=\Delta(G)$.
+
+Let $\cP$ be a partition of $V(H)$, and let $B(v)$ be the part containing $v$. Write $X=X(G,H,\cP)$ for the graph formed by placing a copy of $H$ at each vertex of $G$ and, for each $gg'\in E(G)$ and $B\in\cP$, joining the two copies of $B$ by all possible edges. The partition is \emph{equitable} if the number of neighbors of $v\in B$ in $C$ depends only on $B$ and $C$, for all $B,C\in\cP$, including $B=C$.
+
+Anderson and Lipman~\cite{AL} defined the wreath product $G\rho H$ by taking $\cP$ to be the partition of $V(H)$ into the orbits of $\Aut(H)$. They asked whether $G\rho H$ is of class one whenever $G$ is of class one, see Jensen and Toft~\cite[Problem~11.2]{JT}. Previous results include the case when a largest orbit contains a vertex of maximum degree in $H$ and the case $\chi'(H)-\delta(H)\le\Delta(G)$ due to Jaradat~\cite{Jar,Survey}.
+
+The orbit partition is equitable. Indeed, an automorphism mapping $u$ to $v$ preserves every orbit setwise and hence gives a bijection between the neighbors of $u$ and $v$ in each orbit. We prove the following more general result.
+
+\begin{theorem}\label{main}
+If $\chi'(G)=\Delta(G)=t\ge1$ and $\cP$ is equitable, then
+\[
+  \chi'(X)=\Delta(X)=D,\qquad
+  D=\max_{v\in V(H)}\bigl\{d_H(v)+t\,|B(v)|\bigr\}.
+\]
+\end{theorem}
+Since $(g,v)$ has degree $d_H(v)+d_G(g)|B(v)|$, taking $g$ of degree $t$ and then maximizing over $v$ gives $\Delta(X)=D$. The assumption that $G$ has an edge is necessary. If $G$ is edgeless, then $X$ is a disjoint union of copies of $H$, so $\chi'(X)=\chi'(H)$. In particular, $K_1$ is of class one but $K_1\rho K_3=K_3$ is not.
+
+Fix a proper $t$-edge-coloring of $G$ and call its colors \emph{labels}. Our idea is to represent the two edges $(g,u)(g',v)$ and $(g,v)(g',u)$, where $u\ne v$ lie in the same part, by one edge $uv$ with the label of $gg'$ in an auxiliary multigraph on $V(H)$. As the labels at $g$ are distinct, the two edges can then receive the color of $uv$. The edges $(g,v)(g',v)$ will receive colors missing at $v$. In some components the auxiliary multigraph has too many edges for this argument to apply directly. We show how to remove a regular subgraph and color the corresponding edges of $X$ by cyclic shifts. See Figure~1.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=.63cm]
+\foreach \p/\titletext in {0/Paired edges,5.05/Diagonal edge,10.1/Reserved shift}{
+  \begin{scope}[xshift=\p cm]
+  \fill[water,rounded corners=3pt](-.92,-.65) rectangle (3.87,3.05);
+  \node[txt] at (1.48,2.56) {\titletext};
+  \foreach \y/\letter in {0/{g'},1.5/g}{
+    \node[lab] at (-.52,\y) {$\letter$};
+    \foreach \x in {0,1,2,3}{
+      \node[vtx] at (\x,\y) {};
+      \node[lab] at (\x,{\y+(\y>0 ? .48 : -.41)}) {\scriptsize$\x$};
+    }
+  }
+  \end{scope}
+}
+\draw[col,line width=1.45pt] (1,1.5)--(2,0) (2,1.5)--(1,0);
+\draw[col,line width=1.45pt] (6.05,1.5)--(6.05,0);
+\begin{scope}[xshift=10.1cm]
+\foreach \x/\z in {0/1,1/2,2/3,3/0}{\draw[imp,line width=1.3pt] (\x,1.5)--(\z,0);}
+\end{scope}
+\end{tikzpicture}
+\caption{Three ways to use one color between two copies of a four-vertex part. The last panel shows the shift $+1$ modulo $4$. Only the dots represent vertices.}
+\end{figure}
+
+\section{The Auxiliary Multigraph}
+Form $M$ from $H$ by adding, on every part $B$, a copy of $K_{|B|}$ for each label in $\{1,\ldots,t\}$. Keep parallel edges distinct. Fix a component of $M$ with vertex set $U$ and order $n$. Each part lies entirely in one component. The product has no edges between the corresponding sets $V(G)\times U$, so the same palette of $D$ colors is available for each component. Put
+\[
+  \eps(v)=D-d_H(v)-t|B(v)|\ge0,\qquad d_M(v)=D-t-\eps(v).
+\]
+When $n$ is odd, each matching in $M[U]$ has at most $\frac{n-1}{2}$ edges. If $\eps(v)=0$ for all $v\in U$, then $2|E(M[U])|-D(n-1)=n(D-t)-D(n-1)=D-tn$. Removing an $h$-regular subgraph and reserving $h$ colors for the corresponding edges of $X$ reduces this difference by $nh-h(n-1)=h$. This suggests taking
+\[
+ h=\begin{cases}
+   \max\{0,D-tn\},& n\text{ odd and }\eps(v)=0\text{ for every }v\in U,\\
+   0,&\text{otherwise}.
+ \end{cases}
+\]
+Let $m$ be the smallest size of a part in $U$. If $h>0$, the preceding identity shows that $h$ is even. Taking $v$ in a part of size $m$ gives $D=d_H(v)+tm\le n-1+tm$. Hence
+\[
+  h\le m-1-(t-1)(n-m)\le m-1.
+\]
+The evenness and the bound $0\le h\le m-1$ also hold when $h=0$.
+
+\begin{lemma}\label{cut}
+On a part $B$ of size $s$, identify its vertices with $\Z/s\Z$. We can delete an $h$-regular subgraph from the added clique of label $1$ by removing all pairs $i,i+j$ for selected shifts $j$ so that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item the deleted shifts form a set of $h$ nonzero residues closed under negation, and
+\item the multigraph $R_B$ formed by all remaining added edges on $B$ is regular of degree $a_B=t(s-1)-h$, with every nontrivial cut of size at least $a_B-1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $k=s-1-h$ and $r=\lfloor\frac{k}{2}\rfloor$. In the clique of label $1$, retain the pairs at cyclic distances $1,\ldots,r$, and also the antipodal pairs when $s$ is even. Since $h$ is even, $k$ is odd precisely when $s$ is even. Thus each vertex retains exactly $k$ incident edges. The deleted shifts are the two signs of each integer from $r+1$ through $\lfloor(s-1)/2\rfloor$, giving (i).
+
+Let $\varnothing\ne A\subsetneq B$ and let $p$ be the least positive integer with $A+p=A$ in $\Z/s\Z$. Then $p\mid s$ and $p\ge2$. For $1\le j\le r$ with $p\nmid j$, translation by $j$ changes membership at least twice in a period, once in each direction. This gives at least $2s/p$ cut edges of distance $j$. They are distinct because $j<s/2$.
+
+There are $r-\lfloor\frac{r}{p}\rfloor$ such distances. If $p=s$, each of the $r$ distances contributes at least two edges. If $p<s$, at least $\frac{r}{2}$ distances contribute at least four edges each since $\frac{s}{p}\ge2$. Thus the first clique contributes at least $2r\ge k-1$ edges. Each of the other $t-1$ cliques contributes at least $s-1$, proving (ii).
+\end{proof}
+
+Write $N$ for the resulting multigraph on $U$, including every original edge of $H[U]$. With $L=D-h$ we have the useful identity
+\begin{equation}\label{slack}
+ L-d_N(v)=t+\eps(v)\ge1.
+\end{equation}
+
+\subsection{The density of odd sets}
+The Goldberg--Seymour theorem~\cite{GS} gives the following criterion for a finite loopless multigraph $N$. If $L\ge\Delta(N)+1$ is an integer and $2|E(N[S])|\le L(|S|-1)$ for every odd set $S$ of at least three vertices, then $N$ admits a proper $L$-edge-coloring. Equation~\eqref{slack} supplies the degree condition.
+
+\begin{lemma}\label{odd}
+For every $S\subseteq U$ of odd size at least three, we have
+\[
+   E_h(S):=2|E(N[S])|-L(|S|-1)\le0 .
+\]
+\end{lemma}
+\begin{proof}
+For $w\in S$, put $z(w)=\eps(w)+|N_H(w)\setminus S|$. By~\eqref{slack}, $L-d_{N[S]}(w)$ is $t+z(w)$ plus the number of added edges from $w$ to $U\setminus S$. Take a part $B$ meeting $S$, put $A=B\cap S$ and fix $v\in A$. Let $\partial_{R_B}(A)$ be the set of edges of $R_B$ with exactly one end in $A$. We claim that
+\begin{align}
+ E_h(S)&=d_{N[S]}(v)-\sum_{w\in S\setminus\{v\}}\bigl(L-d_{N[S]}(w)\bigr)\notag\\
+ &\le a_B-|\partial_{R_B}(A)|-(t-1)(|S|-1)-\sum_{w\in S\setminus\{v\}}z(w).\label{identity}
+\end{align}
+Indeed, since $H$ is simple, at most $|S|-1$ edges of $H[S]$ are incident with $v$. The added edges contribute at most $a_B$ at $v$. Each edge of $\partial_{R_B}(A)$ either decreases this contribution by one or increases one of the subtracted terms by one, according as its end in $A$ is $v$ or not. This proves~\eqref{identity}.
+
+If some part $B$ meets both $S$ and $U\setminus S$, choose this part in~\eqref{identity}. By \textbf{Lemma~\ref{cut}}, $|\partial_{R_B}(A)|\ge a_B-1$, and hence $E_h(S)\le1$. As $|S|$ is odd, $E_h(S)$ is even and so $E_h(S)\le0$.
+
+We may therefore suppose that $S$ is a union of parts. Choose a smallest part $B$ in $S$ and put $b=|B|$. Since $a_B=t(b-1)-h$ and $|S|\ge b$, inequality~\eqref{identity} gives
+\[
+ E_h(S)\le b-1-h-\sum_{w\in S\setminus\{v\}}z(w).
+\]
+By equitability, both $d_H(w)$ and $|N_H(w)\setminus S|$ are constant on each part in $S$. Hence if $z$ is positive at one vertex, it is positive on at least $b$ vertices. Omitting $v$ leaves a sum of at least $b-1$, as required.
+
+It remains to consider the case in which $z$ vanishes on $S$. There are no original edges leaving $S$ and no added edges of $M$ leaving $S$. Connectivity of $M[U]$ therefore gives $S=U$. Here $n$ is odd and $\eps$ vanishes throughout $U$. As $N$ is $(L-t)$-regular, $E_h(U)=L-tn=D-h-tn\le0$ by the choice of $h$.
+\end{proof}
+
+Consequently $N$ has a proper coloring with the first $D-h$ colors. At each vertex at least $t$ of these colors are still absent. We next turn this single coloring into one on every copy of $U$ in the product.
+
+\section{The Edge Coloring of the Product}
+\begin{proof}[Proof of \textbf{Theorem~\ref{main}}]
+Fix the coloring of $N$ just obtained. Copy the color of each original edge of $H[U]$ to its counterpart in every copy. For an edge $gg'$ of $G$ of label $j$, an added edge $uv$ of label $j$ in $N$ supplies its color to both
+\[
+     (g,u)(g',v)\quad\text{and}\quad(g,v)(g',u).
+\]
+At a product vertex, each color used so far comes from one incident edge of $N$. No two of the colored edges there use the same edge of $N$, since the labels at $g$ are distinct.
+
+For each $v\in U$ choose an injection from the $t$ labels to the colors absent at $v$ in $N$. Give the diagonal edge $(g,v)(g',v)$ the color assigned to the label of $gg'$ by this injection. Use the same injection for every copy of $v$.
+
+Finally, orient the matching of edges of $G$ of label $1$ arbitrarily. In each part identify the $h$ deleted shifts in \textbf{Lemma~\ref{cut}} bijectively with the $h$ reserved colors. For every oriented edge $g\to g'$ of this matching, the color corresponding to a shift $j$ goes on
+\[
+       (g,i)(g',i+j) \qquad (i\in\Z/|B|\Z).
+\]
+Each shift gives a perfect matching between the two copies of the part. The set of deleted shifts is closed under negation, so both edges represented by each deleted pair are covered. No reserved color occurs twice at a vertex since the edges of $G$ of label $1$ form a matching. This finishes the coloring on $V(G)\times U$. Combining the components proves the theorem.
+\end{proof}
+
+\clearpage
+\subsection{An example}
+Let $G=K_2$ and let $H$ be the complete join of a triangle and a four-cycle. The orbits have sizes $3,4$ and degrees $6,5$, respectively. Thus $D=9$. The original multigraph $M$ has $28$ edges on seven vertices, while nine matchings cover at most $27$ edges. Reserving $h=2$ colors removes the triangle and the four-cycle from the added cliques. The remaining two added edges are the diagonals of the four-cycle, so $N=K_7$.
+
+Label the vertices of $N$ by $\Z/7\Z$ and give $xy$ color $(x+y)/2$ modulo $7$. The missing color at $x$ is $x$ itself. After the lift, the two reserved colors correspond to the shifts $+1$ and $-1$ in each orbit, with consecutive labels around the four-cycle. This partitions all $63$ product edges into nine perfect matchings.
+
+\vspace{2pt}
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{AL} M. Anderson and M. Lipman, The wreath product of graphs, in \emph{Graphs and Applications} (Boulder, Colorado, 1982), Wiley, 1985, 23--39.
+\bibitem{GS} G. Chen, G. Jing and W. Zang, \Doi{10.1007/s10878-025-01348-6}{Proof of the Goldberg--Seymour conjecture on edge--colorings of multigraphs}, \emph{J. Comb. Optim.} \textbf{50} (2025), article 23.
+\bibitem{Jar} M. M. M. Jaradat, \Doi{10.1016/j.disc.2004.09.012}{On the Anderson--Lipman conjecture and some related problems}, \emph{Discrete Math.} \textbf{297} (2005), 167--173.
+\bibitem{Survey} M. M. M. Jaradat, \Doi{10.1155/IJMMS.2005.2669}{On the edge coloring of graph products}, \emph{Int. J. Math. Math. Sci.} \textbf{2005} (2005), 2669--2676.
+\JT{11}{Problem 11.2, p.~181}
+\end{thebibliography}
+\end{document}
